@@ -11,7 +11,7 @@ namespace ECommerce.API.Controllers
     public class ProductController(IProductServices productServices) : ApiBaseController
     {
         [HttpGet]
-        [RedisCache]
+        [RedisCache(4000)]
         public async Task<ActionResult<PaginatedResult<ProductDTO>>> GetAllProducts([FromQuery]ProductQueryParams queryParams, CancellationToken ct)
         {
             var products = await productServices.GetAllProductsAsync(queryParams);
